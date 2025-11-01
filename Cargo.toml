@@ -1,9 +1,9 @@
 [workspace]
 members = [
-    "examples",
+    # "examples",
     "webrender",
     "webrender_api",
-    "example-compositor/compositor",
+    # "example-compositor/compositor",
 ]
 resolver = "2"
 
