@@ -168,11 +168,11 @@ fn write_optimized_shaders(
     let outputs = build_parallel::compile_objects::<_, _, ShaderOptimizationError, _>(
         &|shader: &ShaderOptimizationInput| {
             println!("Optimizing shader {:?}", shader);
-            let target = match shader.gl_version {
-                ShaderVersion::Gl => glslopt::Target::OpenGl,
-                ShaderVersion::Gles => glslopt::Target::OpenGles30,
-            };
-            let glslopt_ctx = glslopt::Context::new(target);
+            // let target = match shader.gl_version {
+            //     ShaderVersion::Gl => glslopt::Target::OpenGl,
+            //     ShaderVersion::Gles => glslopt::Target::OpenGles30,
+            // };
+            // let glslopt_ctx = glslopt::Context::new(target);
 
             let features = shader
                 .config
@@ -199,18 +199,18 @@ fn write_optimized_shaders(
             let mut hasher = DefaultHasher::new();
 
             let [vert_file_path, frag_file_path] = [
-                (glslopt::ShaderType::Vertex, vert_src, "vert"),
-                (glslopt::ShaderType::Fragment, frag_src, "frag"),
+                (0, vert_src, "vert"),
+                (0, frag_src, "frag"),
             ]
-            .map(|(shader_type, shader_src, extension)| {
-                let output = glslopt_ctx.optimize(shader_type, shader_src.clone());
-                if !output.get_status() {
-                    let source = enumerate_shader_source_lines(&shader_src);
-                    return Err(ShaderOptimizationError {
-                        shader: shader.clone(),
-                        message: format!("{}\n{}", source, output.get_log()),
-                    });
-                }
+            .map(|(_shader_type, shader_src, extension)| {
+                // let output = glslopt_ctx.optimize(shader_type, shader_src.clone());
+                // if !output.get_status() {
+                //     let source = enumerate_shader_source_lines(&shader_src);
+                //     return Err(ShaderOptimizationError {
+                //         shader: shader.clone(),
+                //         message: format!("{}\n{}", source, output.get_log()),
+                //     });
+                // }
 
                 let shader_path = Path::new(out_dir).join(format!(
                     "{}_{:?}.{}",
@@ -218,7 +218,7 @@ fn write_optimized_shaders(
                 ));
                 write_optimized_shader_file(
                     &shader_path,
-                    output.get_output().unwrap(),
+                    &shader_src,
                     &shader.shader_name,
                     &features,
                     &mut hasher,
