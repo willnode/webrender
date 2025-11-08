@@ -30,4 +30,5 @@ opt-level = 2
 firefox-on-glean = { path = "fog" }
 # use a patched version of glutin that works on android
 glutin = { version = "0.28", git = "https://github.com/jamienicol/glutin", branch="wr" }
+zeitstempel = { git = "https://github.com/willnode/zeitstempel", branch = "redox" }
 wr_malloc_size_of = { path = "wr_malloc_size_of" }

@@ -3058,8 +3058,7 @@ dependencies = [
 [[package]]
 name = "zeitstempel"
 version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "94652f036694517fa67509942c3b60a51a19e1cd9cfd0f456eeb830ae8798d3d"
+source = "git+https://github.com/willnode/zeitstempel?branch=redox#e35d3e0479d680416f7e42be74c73656afa35b40"
 dependencies = [
  "cfg-if 1.0.0",
  "libc",
