@@ -39,4 +39,5 @@ opt-level = 2
 
 [patch.crates-io]
 firefox-on-glean = { path = "fog" }
+zeitstempel = { git = "https://github.com/willnode/zeitstempel", rev = "08b52d330c2e21e3ea394db1856bf9fbc6deed59" }
 wr_malloc_size_of = { path = "wr_malloc_size_of" }
