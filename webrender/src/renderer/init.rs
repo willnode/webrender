@@ -505,6 +505,7 @@ pub fn create_webrender_instance(
         vertex_data_textures.push(vertex::VertexDataTextures::new());
     }
 
+    info!("using renderer {:?}", device.get_capabilities().renderer_name);
     let is_software = device.get_capabilities().renderer_name.starts_with("Software");
 
     device.end_frame();
